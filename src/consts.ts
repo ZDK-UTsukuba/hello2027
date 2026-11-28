@@ -1,1 +1,1 @@
-export const SITE_TITLE = "新入生情報Web2026";
+export const SITE_TITLE = "新入生情報Web2027";

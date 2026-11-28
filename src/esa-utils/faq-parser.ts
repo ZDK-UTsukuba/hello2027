@@ -25,7 +25,7 @@ function getString(node: Heading | Paragraph): string {
 export async function parseFaqs(ast: Root): Promise<Faq[]> {
   const faqs: Faq[] = [];
 
-  for (let i = 0; i < ast.children.length; ) {
+  for (let i = 0; i < ast.children.length;) {
     const question = ast.children[i];
     if (!isH2(question)) {
       console.error("Expected h2, but got", question);

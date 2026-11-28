@@ -17,15 +17,13 @@ const tagCounts = tags.map((tag) => ({
 <Layout>
   <div class="card-container">
     <h2 class="heading">タグ一覧</h2>
-    {
-      tagCounts.map((tagCount) => (
-        <Card
-          href={`/tags/${tagCount.tag}`}
-          title={`${tagCount.tag} (${tagCount.count} 記事)`}
-          imgSrc={undefined}
-        />
-      ))
-    }
+    {tagCounts.map((tagCount) => (
+      <Card
+        href={`/tags/${tagCount.tag}`}
+        title={`${tagCount.tag} (${tagCount.count} 記事)`}
+        imgSrc={undefined}
+      />
+    ))}
   </div>
 </Layout>
 

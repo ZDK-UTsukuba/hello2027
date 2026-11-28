@@ -26,7 +26,7 @@ export async function getStaticPaths() {
   const posts = response.posts;
   const blogPosts = posts.filter((post) => post.number !== env.esa.faqNumber);
   const paths = blogPosts.map((post) => ({
-    params: { id: post.number },
+    params: { id: String(post.number) },
     props: { post: post },
   }));
   return paths;
@@ -53,23 +53,22 @@ const articleHtml = await unified()
   <TagList tags={post.tags} />
   <div class="updated-at">
     <span>
-      最終更新: <time datetime={post.updated_at} class="updated-date"
-        >{post.updated_at}</time
-      >
+      最終更新:{" "}
+      <time datetime={post.updated_at} class="updated-date">
+        {post.updated_at}
+      </time>
     </span>
   </div>
-  {
-    !post.wip ? (
-      <>
-        <Toc />
-        <article>
-          <StyledHtml html={articleHtml.toString()} />
-        </article>
-      </>
-    ) : (
-      <p>この記事はWIP（作成中）です。</p>
-    )
-  }
+  {!post.wip ? (
+    <>
+      <Toc />
+      <article>
+        <StyledHtml html={articleHtml.toString()} />
+      </article>
+    </>
+  ) : (
+    <p>この記事はWIP（作成中）です。</p>
+  )}
 </Layout>
 
 <style>

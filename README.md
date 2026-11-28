@@ -1,8 +1,8 @@
-# 新入生情報Web 2026
+# 新入生情報Web 2027
 
-![GitHub License](https://img.shields.io/github/license/ZDK-UTsukuba/hello2026)
+![GitHub License](https://img.shields.io/github/license/ZDK-UTsukuba/hello2027)
 
-2025年度版筑波大学の学生宿舎に入居する新入生向けの情報ポータル（春からつくばで新生活を始めるあなたに2026）
+2027年度版筑波大学の学生宿舎に入居する新入生向けの情報ポータル（春からつくばで新生活を始めるあなたに2027）
 
 ## 開発環境セットアップ
 
@@ -16,12 +16,14 @@
   - `ESA_POST_CATEGORY` - 取得するesaの記事が存在するesa上のディレクトリを指定する
   - `ESA_FAQ_NUMBER` - FAQページのみ異なる処理を行っているため、FAQページのpostナンバーを指定する
 
-1. git、Node.js、npmを使用できる環境を用意する
+1. git、Node.js 24.16.0、npmを使用できる環境を用意する（nvmを使う場合はクローン後に`nvm install`、`nvm use`を実行する）
 2. `git clone`をする
-3. `npm install`をする
+3. `npm ci`をする
 4. `npm run dev`が動作することを確認する
 
 - 環境変数の設定に失敗する場合は、モックデータを返す`npm run dev:mock`で確認する
+
+- TypeScriptは`@astrojs/check`と`typescript-eslint`が対応している6.0.3を使用する。TypeScript 7への更新は両パッケージの対応後に行う
 
 5. （機能を追加する場合は）Issueを立て、それに対応したブランチを生やし開発する
 

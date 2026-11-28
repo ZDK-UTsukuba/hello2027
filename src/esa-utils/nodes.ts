@@ -32,9 +32,11 @@ export function isDetailsStart(node: Node | undefined): node is DetailsNode {
   if (node === undefined) {
     return false;
   }
-  if (
-    !(node.type === "raw" && "value" in node && typeof node.value === "string")
-  ) {
+  if (!(
+    node.type === "raw" &&
+    "value" in node &&
+    typeof node.value === "string"
+  )) {
     return false;
   }
   if (!node.value.includes("<details>")) {
@@ -47,9 +49,11 @@ export function isDetailsEnd(node: Node | undefined): node is DetailsNode {
   if (node === undefined) {
     return false;
   }
-  if (
-    !(node.type === "raw" && "value" in node && typeof node.value === "string")
-  ) {
+  if (!(
+    node.type === "raw" &&
+    "value" in node &&
+    typeof node.value === "string"
+  )) {
     return false;
   }
   if (!node.value.includes("</details>")) {
@@ -88,9 +92,11 @@ export interface CommentNode extends Node {
 
 export function isComment(node: Node | undefined): node is CommentNode {
   if (node === undefined) return false;
-  if (
-    !(node.type === "raw" && "value" in node && typeof node.value === "string")
-  )
+  if (!(
+    node.type === "raw" &&
+    "value" in node &&
+    typeof node.value === "string"
+  ))
     return false;
   if (!node.value.trimStart().startsWith("<!--")) return false;
   return true;

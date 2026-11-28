@@ -14,23 +14,23 @@ const useFallbackImage = imgSrc === undefined || imgSrc === "";
 ---
 
 <div class="card-outer">
-  <a class="card-link" href={href}> </a>
+  <a class="card-link" href={href}>
+    {" "}
+  </a>
   <div class="card">
     <div>
       <h3 class="card-text">{title}</h3>
       {tags && <TagList tags={tags} />}
     </div>
-    {
-      useFallbackImage ? (
-        <div class="fallback-bg">
-          <div class="fallback-thumbnail">
-            <Image class="fallback-icon" src={Icon} alt="" />
-          </div>
+    {useFallbackImage ? (
+      <div class="fallback-bg">
+        <div class="fallback-thumbnail">
+          <Image class="fallback-icon" src={Icon} alt="" />
         </div>
-      ) : (
-        <img class="thumbnail" src={imgSrc} alt="" />
-      )
-    }
+      </div>
+    ) : (
+      <img class="thumbnail" src={imgSrc} alt="" />
+    )}
   </div>
 </div>
 

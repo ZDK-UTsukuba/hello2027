@@ -51,7 +51,7 @@ const toISOStringWithTimezone = (date: Date) => {
 
 const metadata = {
   title: title ?? (pageTitle ? `${pageTitle} - ${SITE_TITLE}` : SITE_TITLE),
-  description: description ?? "新入生情報Web 2026",
+  description: description ?? "新入生情報Web 2027",
   og: {
     type: og?.type ?? "website",
     title:
@@ -138,21 +138,11 @@ const effectiveJsonld = jsonldExtra
     <meta name="twitter:card" content={metadata.og.twitter.card} />
     <meta property="twitter:site" content={metadata.og.twitter.site} />
     <meta property="twitter:creator" content={metadata.og.twitter.creator} />
-    {
-      effectiveJsonld ? (
-        <script
-          is:inline
-          type="application/ld+json"
-          set:html={effectiveJsonld}
-        />
-      ) : (
-        <script
-          is:inline
-          type="application/ld+json"
-          set:html={jsonldStringfy}
-        />
-      )
-    }
+    {effectiveJsonld ? (
+      <script is:inline type="application/ld+json" set:html={effectiveJsonld} />
+    ) : (
+      <script is:inline type="application/ld+json" set:html={jsonldStringfy} />
+    )}
   </head>
   <body>
     <div class="container">

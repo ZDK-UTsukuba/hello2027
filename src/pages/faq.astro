@@ -21,16 +21,14 @@ const ids = getUniqueHashes(faqs.map((faq) => faq.question));
   <h1 class="title">よくある質問</h1>
   <Toc showNumbers={true} />
   <article class="faq-article">
-    {
-      faqs.map((faq, i) => (
-        <div class="faq-item">
-          <h2 class="question" id={ids[i]}>
-            {faq.question}
-          </h2>
-          <StyledHtml html={faq.answerHtml} />
-        </div>
-      ))
-    }
+    {faqs.map((faq, i) => (
+      <div class="faq-item">
+        <h2 class="question" id={ids[i]}>
+          {faq.question}
+        </h2>
+        <StyledHtml html={faq.answerHtml} />
+      </div>
+    ))}
   </article>
 </Layout>
 

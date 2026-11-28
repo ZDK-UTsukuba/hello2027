@@ -43,7 +43,9 @@ const collectionPageJsonld = {
 <Layout pageTitle={`#${tag} の記事一覧`} jsonldExtra={collectionPageJsonld}>
   <div class="card-container">
     <h2 class="heading">#{tag} の記事一覧</h2>
-    {blogPosts.map((post) => <ArticleCard post={post} />)}
+    {blogPosts.map((post) => (
+      <ArticleCard post={post} />
+    ))}
   </div>
 </Layout>
 
